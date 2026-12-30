@@ -23,7 +23,7 @@ You can also ask a Harness agent to help with installation:
 
 ```text
 Install and set up the DeepSeek Harness plugin at
-github:zc1378273677-create/dsh-codex-oauth#v0.1.2-quota.5 for the profile I am running,
+github:zc1378273677-create/dsh-codex-oauth#v0.1.2-quota.6 for the profile I am running,
 then verify it. Read INSTALL.en.md in that repository first.
 
 Ground rules:
@@ -47,8 +47,8 @@ When you are done, report:
 
 ## What you need
 
-- Tested with **DeepSeek Harness `0.3.0-rc.4`**. The development packages use
-  `0.2.0-rc.2`. Check `dsh --version` for the runtime, not the Desktop shell version.
+- Development and testing use **DeepSeek Harness `0.4.0-rc.1`**. The previous `0.2` and `0.3` compatibility ranges are unchanged.
+  Check `dsh --version` for the runtime, not the Desktop shell version.
 - A **ChatGPT Plus or Pro** subscription.
 - Write access to your DSH home (`~/.dsh` by default, or `$DSH_HOME`).
 
@@ -92,6 +92,8 @@ Without this route you can sign in but may not be able to use the models. The si
 
 ## 3. Install the plugin
 
+If the source is a `link:` to this checkout, update the linked directory and skip to step 4. DSH `0.4.0-rc.1` requires `0.1.2-quota.6` or later from this fork. No version exemption is needed.
+
 Upstream and the fork share a package name. Check the existing source and version before removing an older copy through Plugin Manager. Do not sign out to upgrade.
 
 ### Desktop → the plugin manager
@@ -99,17 +101,17 @@ Upstream and the fork share a package name. Check the existing source and versio
 In **Plugins → Add plugin**, enter:
 
 ```text
-github:zc1378273677-create/dsh-codex-oauth#v0.1.2-quota.5
+github:zc1378273677-create/dsh-codex-oauth#v0.1.2-quota.6
 ```
 
-Confirm the source, install and enable it, then check for version `0.1.2-quota.5`. Do not edit the Desktop profile manually or substitute an npm package with the same name.
+Confirm the source, install and enable it, then check for version `0.1.2-quota.6`. Do not edit the Desktop profile manually or substitute an npm package with the same name.
 
 ### CLI-managed profiles → `dsh plugin add`
 
 For the CLI-managed `web` profile only:
 
 ```sh
-dsh plugin --profile web add github:zc1378273677-create/dsh-codex-oauth#v0.1.2-quota.5
+dsh plugin --profile web add github:zc1378273677-create/dsh-codex-oauth#v0.1.2-quota.6
 ```
 
 ## 4. Restart

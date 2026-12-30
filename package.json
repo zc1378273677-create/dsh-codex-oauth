@@ -1,6 +1,6 @@
 {
   "name": "dsh-codex-oauth",
-  "version": "0.1.2-quota.5",
+  "version": "0.1.2-quota.6",
   "private": true,
   "type": "module",
   "main": "lib/index.js",
@@ -64,9 +64,9 @@
     "LICENSE"
   ],
   "peerDependencies": {
-    "@deepseek-ai/dsh-authorization": "^0.2.0-rc.2 || ^0.3.0-rc.4",
-    "@deepseek-ai/dsh-credentials": "^0.2.0-rc.2 || ^0.3.0-rc.4",
-    "@deepseek-ai/dsh-typert-protocol": "^0.2.0-rc.2 || ^0.3.0-rc.4"
+    "@deepseek-ai/dsh-authorization": "^0.2.0-rc.2 || ^0.3.0-rc.4 || ^0.4.0-rc.1",
+    "@deepseek-ai/dsh-credentials": "^0.2.0-rc.2 || ^0.3.0-rc.4 || ^0.4.0-rc.1",
+    "@deepseek-ai/dsh-typert-protocol": "^0.2.0-rc.2 || ^0.3.0-rc.4 || ^0.4.0-rc.1"
   },
   "peerDependenciesMeta": {
     "@deepseek-ai/dsh-authorization": { "optional": true },
@@ -74,8 +74,14 @@
     "@deepseek-ai/dsh-typert-protocol": { "optional": true }
   },
   "devDependencies": {
-    "@deepseek-ai/dsh-client-ui-primitives": "0.2.0-rc.2",
-    "@deepseek-ai/dsh-typert-registry": "0.2.0-rc.2",
+    "@deepseek-ai/cordis": "4.3.0",
+    "@deepseek-ai/dsh-authorization": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-client-ui-primitives": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-credentials": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-error": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-launch-environment": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-typert-protocol": "0.4.0-rc.1",
+    "@deepseek-ai/dsh-typert-registry": "0.4.0-rc.1",
     "@types/node": "^24.10.1",
     "@types/react": "~18.3.1",
     "jsdom": "^29.1.1",
@@ -83,13 +89,9 @@
     "playwright": "^1.63.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
+    "semver": "7.8.6",
     "tsdown": "^0.22.14",
-    "typescript": "^5.9.3",
-    "@deepseek-ai/cordis": "4.0.4",
-    "@deepseek-ai/dsh-authorization": "0.2.0-rc.2",
-    "@deepseek-ai/dsh-credentials": "0.2.0-rc.2",
-    "@deepseek-ai/dsh-llm": "0.2.0-rc.2",
-    "@deepseek-ai/dsh-typert-protocol": "0.2.0-rc.2"
+    "typescript": "^5.9.3"
   },
   "author": "Liuqh233 <callqh@users.noreply.github.com>",
   "repository": {

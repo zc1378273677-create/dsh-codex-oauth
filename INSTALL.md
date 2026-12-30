@@ -23,7 +23,7 @@
 
 ```text
 请为我现在使用的 profile 安装并配置这个 DeepSeek Harness 插件：
-github:zc1378273677-create/dsh-codex-oauth#v0.1.2-quota.5
+github:zc1378273677-create/dsh-codex-oauth#v0.1.2-quota.6
 装完做验证。先读那个仓库里的 INSTALL.md。
 
 硬性要求：
@@ -44,7 +44,7 @@ github:zc1378273677-create/dsh-codex-oauth#v0.1.2-quota.5
 
 ## 环境要求
 
-- 本次测试使用 **DeepSeek Harness `0.3.0-rc.4`**。`0.2.0-rc.2` 是开发依赖的版本。
+- 开发和测试使用 **DeepSeek Harness `0.4.0-rc.1`**，保留原有的 `0.2` 和 `0.3` 兼容范围。
   用 `dsh --version` 核对运行时版本，不要把桌面外壳版本当作 DSH 版本。
 - 一个 **ChatGPT Plus 或 Pro** 订阅。
 - 对 DSH home 的写权限（默认 `~/.dsh`，或 `$DSH_HOME`）。
@@ -88,6 +88,8 @@ pi-ai 的 ChatGPT OAuth——正是登录写进去的那份授权。
 
 ## 3. 安装插件
 
+如果「代码来源」是指向本仓库的 `link:`，更新所链接的目录后直接跳到第 4 步。DSH `0.4.0-rc.1` 需要本分支的 `0.1.2-quota.6` 或更新版本，无需放行不兼容版本。
+
 上游和本分支的包名相同，不能仅凭包名判断来源。若已安装旧版，请先确认来源和版本，再通过插件管理器移除旧包并安装本版。升级时不要点「退出登录」。
 
 ### 桌面端 → 应用内插件管理器
@@ -95,17 +97,17 @@ pi-ai 的 ChatGPT OAuth——正是登录写进去的那份授权。
 打开侧边栏 **插件 → 添加插件**，输入：
 
 ```text
-github:zc1378273677-create/dsh-codex-oauth#v0.1.2-quota.5
+github:zc1378273677-create/dsh-codex-oauth#v0.1.2-quota.6
 ```
 
-确认来源、安装并启用。核对版本为 `0.1.2-quota.5`。不要在桌面端手改 profile 或用同名 npm 包代替。
+确认来源、安装并启用。核对版本为 `0.1.2-quota.6`。不要在桌面端手改 profile 或用同名 npm 包代替。
 
 ### 由 CLI 管理的 profile → `dsh plugin add`
 
 以下命令仅用于由 CLI 管理的 `web` profile：
 
 ```sh
-dsh plugin --profile web add github:zc1378273677-create/dsh-codex-oauth#v0.1.2-quota.5
+dsh plugin --profile web add github:zc1378273677-create/dsh-codex-oauth#v0.1.2-quota.6
 ```
 
 ## 4. 重启

@@ -12,7 +12,7 @@ Sign in to OpenAI Codex with your ChatGPT Plus or Pro subscription, without an A
 Based on [upstream v0.1.1](https://github.com/callqh/dsh-codex-oauth/commit/3a6d3fe440f90b9de2b47fb283898d5310887d18), this fork is maintained independently by [zc1378273677-create](https://github.com/zc1378273677-create) under the original [MIT license](LICENSE). It is not endorsed by upstream, OpenAI or DeepSeek. The signed-out screenshot and earlier integration results come from upstream. See [Security](SECURITY.md) for details on quota requests.
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![DeepSeek Harness](https://img.shields.io/badge/DSH%20tested-0.3.0--rc.4-4B6EF5)](https://github.com/deepseek-ai/deepseek-harness)
+[![DeepSeek Harness](https://img.shields.io/badge/DSH%20tested-0.4.0--rc.1-4B6EF5)](https://github.com/deepseek-ai/deepseek-harness)
 
 English | [中文](README.md)
 
@@ -20,13 +20,15 @@ Harness and pi-ai handle OAuth, credential storage and token refresh. The plugin
 
 ## Install the Desktop test build
 
-In **Plugins → Add plugin**, enter this GitHub spec, confirm the source and enable it:
+If the plugin source is a `link:` to this checkout, update the checkout and fully quit and reopen Harness. No uninstall or sign-out is needed.
+
+Once the release tag is available on GitHub, enter this spec in **Plugins → Add plugin**, confirm the source and enable it:
 
 ```text
-github:zc1378273677-create/dsh-codex-oauth#v0.1.2-quota.5
+github:zc1378273677-create/dsh-codex-oauth#v0.1.2-quota.6
 ```
 
-Upstream and this fork share a package name. If an older copy is installed, check its source before removing it in Plugin Manager and installing this build. **Do not sign out to upgrade**: signing out deletes the stored grant.
+Upstream and this fork share a package name. When switching sources, confirm the installed version and source before removing the old package in Plugin Manager and installing this build. **Do not sign out to upgrade**: signing out deletes the stored grant.
 
 In **Settings → Models**, check for `openai-codex`. Add it only if missing and leave the API key blank for subscription sign-in. Fully quit and reopen Harness once to verify startup. For other installation methods and troubleshooting, see [INSTALL.en.md](INSTALL.en.md).
 
@@ -58,7 +60,7 @@ Settings and the ring share a quota check every five minutes and at reset; count
 
 ## Verified
 
-The test build was checked with DSH `0.3.0-rc.4` for packaged installs, local links and cold starts. Automated tests use simulated accounts and quota responses. They do not establish live sign-in, quota access or inference. See [VERIFICATION.md](VERIFICATION.md) for the scope and historical upstream results.
+We tested packaged installs, local links, cold starts and the signed-out card in a browser using disposable DSH `0.4.0-rc.1` profiles. Automated tests use simulated accounts and quota responses. They do not establish live sign-in, quota access or inference. See [VERIFICATION.md](VERIFICATION.md) for the scope and historical upstream results.
 
 ## Not working?
 

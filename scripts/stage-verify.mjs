@@ -38,6 +38,7 @@
  *   --name <name>      staging profile name. Default: codex-staging.
  *   --keep             leave the staging profile in place for inspection.
  *   --startup-only     check boot and read-only RPCs without starting OAuth.
+ *   --browser          open Settings in Chromium and check the signed-out card.
  *   --timeout <ms>     how long to wait for the boot banner. Default: 120000.
  */
 import { spawn } from 'node:child_process'
@@ -268,15 +269,20 @@ async function browserProbe(url, check, screenshotPath) {
       }
     }
 
-    // The settings trigger advertises Alt+Meta+, — the shortcut sidesteps any
-    // overlay that is still up.
-    await page.keyboard.press('Alt+Meta+Comma').catch(() => {})
-    await page.waitForTimeout(1500)
-    if (await page.locator('[role="dialog"]').count() === 0) {
-      const trigger = page.getByRole('button', { name: 'Settings', exact: true })
-      if (await trigger.count() > 0) await trigger.first().click({ force: true }).catch(() => {})
-      await page.waitForTimeout(1500)
+    // DSH 0.4 puts Settings in the account menu, including when signed out.
+    // Older shells expose a shortcut or a dedicated Settings button instead.
+    const accountMenu = page.getByRole('button', { name: /^(Account menu|账号菜单)$/ })
+    if (await accountMenu.isVisible()) {
+      await accountMenu.click()
+      await page.getByRole('menuitem', { name: /^(Settings|设置)/ }).click()
+    } else {
+      await page.keyboard.press('Alt+ControlOrMeta+Comma')
+      if (await page.getByRole('dialog').count() === 0) {
+        const trigger = page.getByRole('button', { name: /^(Settings|设置)$/ })
+        if (await trigger.isVisible()) await trigger.click()
+      }
     }
+    await page.waitForTimeout(1500)
 
     const lines = console_.filter((line) => line.includes('[dsh-codex-oauth]'))
     check('the browser bundle ran', lines.some((line) => line.includes('client apply')), lines.join(' | ') || 'no [dsh-codex-oauth] output at all')
@@ -295,7 +301,8 @@ async function browserProbe(url, check, screenshotPath) {
     const text = await dialog.innerText().catch(() => '')
     // Signed out, because this home holds no credential.
     check('the card renders its signed-out state', /Not signed in|未登录/.test(text), text.replace(/\n/g, ' ').slice(0, 160))
-    check('the card offers a sign-in control', await dialog.locator('button').count() > 0, 'no control in the card')
+    const signIn = dialog.getByRole('button', { name: /^(Sign in with ChatGPT|使用 ChatGPT 账号登录)$/ })
+    check('the card offers a sign-in control', await signIn.isVisible(), 'no sign-in button in the card')
 
     if (screenshotPath !== undefined) {
       const target = resolve(root, screenshotPath)

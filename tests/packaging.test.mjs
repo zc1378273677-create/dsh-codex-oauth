@@ -6,9 +6,11 @@ import { cp, mkdtemp, mkdir, readFile, readdir, rm, symlink, writeFile } from 'n
 import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import semver from 'semver'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const name = 'dsh-codex-oauth'
+const hostModules = ['@deepseek-ai/dsh-authorization', '@deepseek-ai/dsh-credentials', '@deepseek-ai/dsh-typert-protocol']
 const skip = !process.env.DSH_INSTALL_DIR && 'Set DSH_INSTALL_DIR to the host CLI package to run cold-start checks'
 
 async function writeProfile(dir, spec) {
@@ -27,6 +29,19 @@ function coldStart(profile) {
       env: { ...process.env, ELECTRON_RUN_AS_NODE: '1', DSH_HOME: dirname(dirname(profile)) },
     })
 }
+
+// DSH checks even optional peers before loading the plugin. Run this regression
+// without requiring a local DSH installation, using the same prerelease policy.
+test('each host peer admits the supported DSH release candidates', async () => {
+  const manifest = JSON.parse(await readFile(join(root, 'package.json'), 'utf8'))
+  for (const id of hostModules) {
+    const range = new semver.Range(manifest.peerDependencies[id], { includePrerelease: true })
+    for (const version of ['0.2.0-rc.2', '0.3.0-rc.4', '0.4.0-rc.1']) {
+      assert.ok(range.test(version), `${id} ${range} excludes DSH ${version}`)
+    }
+    assert.ok(!range.test('0.5.0-rc.1'), `${id} should not opt into an untested minor release`)
+  }
+})
 
 test('packed plugin installs without host packages or build scripts in either layout', async (t) => {
   const temp = await mkdtemp(join(tmpdir(), 'codex-packaging-'))
@@ -47,7 +62,6 @@ test('packed plugin installs without host packages or build scripts in either la
         for (const field of ['dependencies', 'optionalDependencies']) {
           assert.deepEqual(Object.keys(manifest[field] ?? {}), [], `${layout}/${peers}: ${field}`)
         }
-        const hostModules = ['@deepseek-ai/dsh-authorization', '@deepseek-ai/dsh-credentials', '@deepseek-ai/dsh-typert-protocol']
         assert.deepEqual(Object.keys(manifest.peerDependencies ?? {}).sort(), hostModules)
         for (const id of hostModules) assert.equal(manifest.peerDependenciesMeta?.[id]?.optional, true, id)
         for (const hook of ['prepare', 'preinstall', 'install', 'postinstall', 'prepack']) {

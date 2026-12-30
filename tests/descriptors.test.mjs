@@ -117,9 +117,14 @@ async function contributionOf() {
 test('the real reflection registry accepts the contribution', async () => {
   // The registry's own browser bundle, mounted on a real Cordis context, so
   // `ctx.typert.remotes.register` is the exact function the page calls.
-  const registryPath = join(dirname(require.resolve('@deepseek-ai/dsh-typert-registry/package.json')), 'lib/client.js')
-  const cordis = await import('@deepseek-ai/cordis')
-  const registry = await loadFactory(registryPath, { '@deepseek-ai/cordis': cordis })
+  // DSH 0.4 separates the Node and browser entries and externalizes Zod.
+  const manifest = require.resolve('@deepseek-ai/dsh-typert-registry/package.json')
+  const client = require(manifest).exports['./client']
+  const registryPath = resolve(dirname(manifest), client.browser ?? client.default)
+  const registry = await loadFactory(registryPath, {
+    '@deepseek-ai/cordis': await import('@deepseek-ai/cordis'),
+    zod: createRequire(registryPath)('zod'),
+  })
   const ctx = new Context()
   try {
     registry.apply(ctx)

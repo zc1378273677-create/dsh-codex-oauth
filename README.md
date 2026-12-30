@@ -12,7 +12,7 @@
 本分支基于 [上游 v0.1.1](https://github.com/callqh/dsh-codex-oauth/commit/3a6d3fe440f90b9de2b47fb283898d5310887d18)，由 [zc1378273677-create](https://github.com/zc1378273677-create) 独立维护，沿用 [MIT 许可](LICENSE)，不代表上游、OpenAI 或 DeepSeek。未登录截图及早期集成验证记录来自上游。额度查询的隐私边界见 [安全说明](SECURITY.md)。
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![DeepSeek Harness](https://img.shields.io/badge/DSH%20tested-0.3.0--rc.4-4B6EF5)](https://github.com/deepseek-ai/deepseek-harness)
+[![DeepSeek Harness](https://img.shields.io/badge/DSH%20tested-0.4.0--rc.1-4B6EF5)](https://github.com/deepseek-ai/deepseek-harness)
 
 [English](README.en.md) | 中文
 
@@ -24,13 +24,15 @@
 
 ## 桌面端安装测试版
 
-在 **插件 → 添加插件** 中输入以下 GitHub 地址，确认安装来源后启用：
+如果插件详情中的「代码来源」是指向本仓库的 `link:`，更新本地目录后完全退出并重开 Harness 即可，无需卸载或退出登录。
+
+从 GitHub 安装时，确认对应版本标签已发布，再在 **插件 → 添加插件** 中输入以下地址：
 
 ```text
-github:zc1378273677-create/dsh-codex-oauth#v0.1.2-quota.5
+github:zc1378273677-create/dsh-codex-oauth#v0.1.2-quota.6
 ```
 
-上游和本分支的包名相同。已安装旧版时，先确认来源，再通过插件管理器移除旧包并安装测试版。**不必退出登录**，退出会删除现有凭证。
+上游和本分支的包名相同。切换来源时，先确认已安装的版本和来源，再通过插件管理器移除旧包并安装测试版。**不必退出登录**，退出会删除现有凭证。
 
 在 **设置 → 模型** 确认已添加 `openai-codex`，使用订阅登录时不要填写 API Key。已配置的路由无需重复添加。请完全退出并重开一次 Harness，确认插件仍可用。其他安装方式和排错见 [INSTALL.md](INSTALL.md)。
 
@@ -69,7 +71,7 @@ github:zc1378273677-create/dsh-codex-oauth#v0.1.2-quota.5
 
 ## 验证到什么程度
 
-测试版在 DSH `0.3.0-rc.4` 上验证了打包安装、本地链接和冷启动。自动测试使用模拟账号和额度响应，不代表已通过真实登录、额度请求或模型调用。测试范围和上游历史记录见 [VERIFICATION.md](VERIFICATION.md)。
+测试版在 DSH `0.4.0-rc.1` 的临时 profile 中验证了打包安装、本地链接、冷启动以及浏览器中的未登录卡片。自动测试使用模拟账号和额度响应，不代表已通过真实登录、额度请求或模型调用。测试范围和上游历史记录见 [VERIFICATION.md](VERIFICATION.md)。
 
 ## 出问题了
 

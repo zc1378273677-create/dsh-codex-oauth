@@ -1,5 +1,22 @@
 # VERIFICATION
 
+## DSH 0.4.0-rc.1 compatibility - 0.1.2-quota.6
+
+DSH `0.4.0-rc.1` skipped `0.1.2-quota.5` before importing it because all three
+optional host peers excluded the runtime. The new ranges admit `^0.4.0-rc.1`
+alongside the existing `0.2` and `0.3` ranges. No exemption is needed.
+
+- `npm run check` passed with the `0.4.0-rc.1` SDK and Cordis `4.3.0`.
+  The rebuilt host and browser artifacts were unchanged.
+- `npm test` passed all 70 tests with the extracted Desktop runtime, including
+  four packed and two linked cold starts. The peer range regression also runs
+  without DSH installed. Earlier runtimes were not booted in this run.
+- `npm run stage-verify -- --startup-only --browser` with `DSH_BIN` set to the
+  extracted CLI passed 17 checks in a disposable web
+  profile, including built-in account access, Codex route and flow registration,
+  Remote mounting, and the signed-out card and sign-in button in Chrome.
+  No personal profile, real OAuth exchange, quota request or model call was used.
+
 ## Optional quota colors - 0.1.2-quota.5
 
 `tests/render.test.mjs` checks the default neutral state, the 50% and 20%
