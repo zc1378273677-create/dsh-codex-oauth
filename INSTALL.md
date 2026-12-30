@@ -19,15 +19,16 @@
 
 ## 交给 AI agent 做
 
-也可以让 Harness agent 协助安装：
+日常安装可直接复制 [README 中的简短指令](README.md#让-agent-安装推荐)。如果需要 Agent 逐项检查环境和路由，请复制下面的完整指令：
 
 ```text
 请为我现在使用的 profile 安装并配置这个 DeepSeek Harness 插件：
-github:zc1378273677-create/dsh-codex-oauth#v0.1.2-quota.6
+https://github.com/zc1378273677-create/dsh-codex-oauth/archive/refs/tags/v0.1.2-quota.6.tar.gz
 装完做验证。先读那个仓库里的 INSTALL.md。
 
 硬性要求：
-- 只操作当前 profile。若已有同名包，先告诉我来源和版本，确认后再替换。不要退出登录。
+- 只操作当前 profile。直接使用上面的 HTTPS 地址，不要改写成 github: 或安装 Git。
+- 同一来源、同一版本已启用时只做验证。替换同名包前，告诉我来源和版本并等我确认。不要退出登录。
 - openai-codex 路由必须保持 KEYLESS：`providers: { "openai-codex": {} }`。
   绝对不要给它加 apiKeyEnv —— 那会把 ChatGPT 订阅认证换成 API Key，登录就废了。
 - 使用应用内的插件管理器，不手动修改 profile。若缺路由，告诉我如何在模型设置中添加。
@@ -94,7 +95,13 @@ pi-ai 的 ChatGPT OAuth——正是登录写进去的那份授权。
 
 ### 桌面端 → 应用内插件管理器
 
-打开侧边栏 **插件 → 添加插件**，输入：
+打开侧边栏 **插件 → 添加插件**，粘贴以下 HTTPS 地址（**免 Git**，无需手动下载或解压）：
+
+```text
+https://github.com/zc1378273677-create/dsh-codex-oauth/archive/refs/tags/v0.1.2-quota.6.tar.gz
+```
+
+如果 Harness 能调用 Git，也可以改用同一标签的简写（二选一）：
 
 ```text
 github:zc1378273677-create/dsh-codex-oauth#v0.1.2-quota.6
@@ -107,7 +114,7 @@ github:zc1378273677-create/dsh-codex-oauth#v0.1.2-quota.6
 以下命令仅用于由 CLI 管理的 `web` profile：
 
 ```sh
-dsh plugin --profile web add github:zc1378273677-create/dsh-codex-oauth#v0.1.2-quota.6
+dsh plugin --profile web add https://github.com/zc1378273677-create/dsh-codex-oauth/archive/refs/tags/v0.1.2-quota.6.tar.gz
 ```
 
 ## 4. 重启
@@ -157,6 +164,21 @@ dsh plugin --profile web add github:zc1378273677-create/dsh-codex-oauth#v0.1.2-q
 仅卸载或换版本：用插件管理器移除 `dsh-codex-oauth`。只有在确定要删除宿主保存的 Codex 凭证时，才在卸载前点击 **退出登录**。
 
 ## 排错
+
+**`github:` 安装失败或 Windows 中文报错乱码**
+
+`ERR_PNPM_GIT_RESOLVE_FAILED` 或 `git ls-remote failed` 表示 pnpm 未能解析 Git 来源，此时插件还没运行。可直接改用[第 3 步](#3-安装插件)的 `.tar.gz` 地址，无需退出登录。
+
+- 如果看到 `spawn git ENOENT` 或提示找不到 `git`，在 Windows 终端运行 `where.exe git` 和 `git --version`。即使终端能找到 Git，桌面应用的 `PATH` 也可能不同。安装 Git 或更新 `PATH` 后，请完全退出并重新打开 Harness。
+- 如果 Git 可用，请检查网络和标签是否存在。仅凭错误码或乱码不能断定 Git 未安装。
+
+第 3 步的地址会跳转到下面的 GitHub Codeload 直链。Windows 用户已报告通过 `install_bundle` 用此直链安装成功。如果插件管理器要求地址以 `.tar.gz` 结尾，请使用第 3 步的地址。
+
+```text
+https://codeload.github.com/zc1378273677-create/dsh-codex-oauth/tar.gz/refs/tags/v0.1.2-quota.6
+```
+
+**重启后找不到宿主模块**
 
 如果重启后提示 `ERR_MODULE_NOT_FOUND: Cannot find package '@deepseek-ai/dsh-authorization'`，
 插件在读取账号前就已停止。请检查插件管理器里的安装来源和版本，更新到 `0.1.2-quota.2`

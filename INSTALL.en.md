@@ -19,16 +19,19 @@ On Desktop, start with [Install the plugin](#3-install-the-plugin), then check [
 
 ## Give this to your AI agent
 
-You can also ask a Harness agent to help with installation:
+For a quick install, copy the [short prompt in the README](README.en.md#let-your-agent-install-it-recommended). For a detailed environment and route check, use this prompt instead:
 
 ```text
-Install and set up the DeepSeek Harness plugin at
-github:zc1378273677-create/dsh-codex-oauth#v0.1.2-quota.6 for the profile I am running,
-then verify it. Read INSTALL.en.md in that repository first.
+Install and configure this DeepSeek Harness plugin for my current profile:
+https://github.com/zc1378273677-create/dsh-codex-oauth/archive/refs/tags/v0.1.2-quota.6.tar.gz
+Read INSTALL.en.md in that repository first. Verify the installation afterwards.
 
 Ground rules:
-- Work only on my current profile. If the same package name is already installed,
-  report the source and version and ask me before replacing it. Do not sign out.
+- Work only on my current profile. Use the HTTPS URL above as-is. Do not switch
+  to a github: spec or install Git.
+- If this version is already enabled from the same source, just verify it.
+  Before replacing an existing copy, report its source and version and wait for
+  my confirmation. Do not sign out.
 - The openai-codex route must stay KEYLESS: `providers: { "openai-codex": {} }`.
   Never add apiKeyEnv to it — that swaps the ChatGPT subscription auth for an
   API key and breaks the sign-in.
@@ -98,7 +101,13 @@ Upstream and the fork share a package name. Check the existing source and versio
 
 ### Desktop → the plugin manager
 
-In **Plugins → Add plugin**, enter:
+In **Plugins → Add plugin**, paste this HTTPS URL (**no Git required**). You do not need to download or extract the archive yourself.
+
+```text
+https://github.com/zc1378273677-create/dsh-codex-oauth/archive/refs/tags/v0.1.2-quota.6.tar.gz
+```
+
+If Harness can run Git, you can instead use the shorthand for the same tag. Choose one source only:
 
 ```text
 github:zc1378273677-create/dsh-codex-oauth#v0.1.2-quota.6
@@ -111,7 +120,7 @@ Confirm the source, install and enable it, then check for version `0.1.2-quota.6
 For the CLI-managed `web` profile only:
 
 ```sh
-dsh plugin --profile web add github:zc1378273677-create/dsh-codex-oauth#v0.1.2-quota.6
+dsh plugin --profile web add https://github.com/zc1378273677-create/dsh-codex-oauth/archive/refs/tags/v0.1.2-quota.6.tar.gz
 ```
 
 ## 4. Restart
@@ -165,6 +174,21 @@ Pick a model with provider `openai-codex`. Check that the ring prefers the 5-hou
 Remove `dsh-codex-oauth` in Plugin Manager. Only click **Sign out** first if you intend to delete the Codex grant from Harness.
 
 ## Troubleshooting
+
+**Failed `github:` install or garbled Windows error text**
+
+`ERR_PNPM_GIT_RESOLVE_FAILED` or `git ls-remote failed` means pnpm could not resolve the Git source. The plugin has not run yet. Retry with the `.tar.gz` URL in [step 3](#3-install-the-plugin). You do not need to sign out.
+
+- If you see `spawn git ENOENT` or a message saying Git was not found, run `where.exe git` and `git --version` in a Windows terminal. Desktop may have a different `PATH` from your terminal. Fully quit and reopen Harness after installing Git or updating `PATH`.
+- If Git is available, check connectivity and the release tag. Neither the error code nor garbled text alone proves that Git is missing.
+
+The URL in step 3 redirects to the GitHub Codeload URL below. A Windows user reported success with this direct URL via `install_bundle`. If Plugin Manager requires a URL ending in `.tar.gz`, use the one in step 3.
+
+```text
+https://codeload.github.com/zc1378273677-create/dsh-codex-oauth/tar.gz/refs/tags/v0.1.2-quota.6
+```
+
+**Missing host module at startup**
 
 If startup reports `ERR_MODULE_NOT_FOUND: Cannot find package '@deepseek-ai/dsh-authorization'`,
 the plugin failed before it could read the account. Check the source and version in Plugin

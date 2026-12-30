@@ -18,21 +18,37 @@ English | [中文](README.md)
 
 Harness and pi-ai handle OAuth, credential storage and token refresh. The plugin starts sign-in and displays quota without storing a second copy of your token.
 
-## Install the Desktop test build
+## Quick install (no Git required)
 
-If the plugin source is a `link:` to this checkout, update the checkout and fully quit and reopen Harness. No uninstall or sign-out is needed.
+### Let your agent install it (recommended)
 
-Once the release tag is available on GitHub, enter this spec in **Plugins → Add plugin**, confirm the source and enable it:
+Click the copy button in the top-right corner of the code block, then **paste this message into a DeepSeek Harness chat to let your agent handle installation.**
 
 ```text
-github:zc1378273677-create/dsh-codex-oauth#v0.1.2-quota.6
+Use the built-in Harness Plugin Manager to install and enable this Codex sign-in plugin
+in my current profile:
+https://github.com/zc1378273677-create/dsh-codex-oauth/archive/refs/tags/v0.1.2-quota.6.tar.gz
+Ask before replacing an existing copy. Do not change model settings, sign me out or
+restart Harness. Verify and report the installed version and status.
 ```
 
-Upstream and this fork share a package name. When switching sources, confirm the installed version and source before removing the old package in Plugin Manager and installing this build. **Do not sign out to upgrade**: signing out deletes the stored grant.
+After installation, open **Settings → Codex sign-in** and sign in with ChatGPT yourself. If you're already signed in, you can check your quota right away. Never share passwords, device codes or tokens with the agent.
 
-In **Settings → Models**, check for `openai-codex`. Add it only if missing and leave the API key blank for subscription sign-in. Fully quit and reopen Harness once to verify startup. For other installation methods and troubleshooting, see [INSTALL.en.md](INSTALL.en.md).
+### Install manually
+
+Paste this URL into **Plugins → Add plugin**, confirm the source, then install and enable it. No manual download or extraction needed.
+
+```text
+https://github.com/zc1378273677-create/dsh-codex-oauth/archive/refs/tags/v0.1.2-quota.6.tar.gz
+```
+
+- **Already using a `link:` to this checkout?** Update the checkout, then fully quit and reopen Harness. No reinstall is needed.
+- **Switching sources?** Upstream and this fork share a package name. Check the source and version before replacing the plugin in Plugin Manager. Do not sign out: that deletes your stored grant.
+- **Garbled Windows errors?** If a `github:` install fails with `ERR_PNPM_GIT_RESOLVE_FAILED` or `git ls-remote`, use the HTTPS URL above. See [Troubleshooting](INSTALL.en.md#troubleshooting).
 
 ## Use
+
+Check **Settings → Models** for `openai-codex`. Add the provider only if missing and leave the API key blank for subscription sign-in. See the [installation guide](INSTALL.en.md) for details.
 
 Open **Settings → Codex sign-in**.
 

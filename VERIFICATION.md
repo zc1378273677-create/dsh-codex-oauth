@@ -1,5 +1,19 @@
 # VERIFICATION
 
+## Installing without Git - 0.1.2-quota.6
+
+A Windows report (DSH `0.4.0-rc.2`, pnpm `11.28.5`) showed `github:` failing
+at `git ls-remote` with `changed: false`. `install_bundle` applied the same tag
+via Codeload. The report did not establish whether Git was missing or just not
+on the app's `PATH`, or why the Windows error text was garbled.
+
+On Linux with Git absent from `PATH`, pnpm `11.28.5` reproduced
+`ERR_PNPM_GIT_RESOLVE_FAILED`. Both HTTPS URLs installed with scripts disabled
+and passed `tests/boot-profile.mjs` in disposable DSH `0.4.0-rc.1` profiles.
+The documented `.tar.gz` URL redirects to the same Codeload archive and passes
+DSH's install-spec check, which rejects the direct URL without a tarball suffix.
+These checks do not exercise live OAuth, quota requests or inference.
+
 ## DSH 0.4.0-rc.1 compatibility - 0.1.2-quota.6
 
 DSH `0.4.0-rc.1` skipped `0.1.2-quota.5` before importing it because all three

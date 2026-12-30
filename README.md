@@ -16,27 +16,35 @@
 
 [English](README.en.md) | 中文
 
-## 主要流程
+## 快速安装（免 Git）
 
-![Codex 登录主流程：登录卡片 → 插件宿主服务 → Harness 与 pi-ai 授权 → 返回脱敏登录状态](assets/architecture-flow-simple.svg)
+### 让 Agent 安装（推荐）
 
-插件负责发起登录、转达授权提示，并在卡片里展示脱敏状态；OAuth、凭证存储和刷新仍由 Harness 与 pi-ai 负责。
-
-## 桌面端安装测试版
-
-如果插件详情中的「代码来源」是指向本仓库的 `link:`，更新本地目录后完全退出并重开 Harness 即可，无需卸载或退出登录。
-
-从 GitHub 安装时，确认对应版本标签已发布，再在 **插件 → 添加插件** 中输入以下地址：
+点击代码块右上角的复制按钮，**把下面这句话粘贴给 DeepSeek Harness 里的 Agent，让它完成安装。**
 
 ```text
-github:zc1378273677-create/dsh-codex-oauth#v0.1.2-quota.6
+请用 Harness 内置插件管理器在当前配置中安装并启用这个 Codex 登录插件：
+https://github.com/zc1378273677-create/dsh-codex-oauth/archive/refs/tags/v0.1.2-quota.6.tar.gz
+替换同名插件前请先问我，不要修改模型设置、退出登录或重启应用。完成后请核对并报告版本和运行状态。
 ```
 
-上游和本分支的包名相同。切换来源时，先确认已安装的版本和来源，再通过插件管理器移除旧包并安装测试版。**不必退出登录**，退出会删除现有凭证。
+安装后，打开 **设置 → Codex 登录**，自行完成 ChatGPT 授权。已登录的用户可直接查看额度。请勿将密码、设备码或令牌发给 Agent。
 
-在 **设置 → 模型** 确认已添加 `openai-codex`，使用订阅登录时不要填写 API Key。已配置的路由无需重复添加。请完全退出并重开一次 Harness，确认插件仍可用。其他安装方式和排错见 [INSTALL.md](INSTALL.md)。
+### 手动安装
+
+如果选择手动安装，在 **插件 → 添加插件** 中粘贴以下地址，确认来源后安装并启用。无需手动下载或解压。
+
+```text
+https://github.com/zc1378273677-create/dsh-codex-oauth/archive/refs/tags/v0.1.2-quota.6.tar.gz
+```
+
+- **已用 `link:` 链接到本仓库？** 更新本地目录后完全退出并重开 Harness，无需重装。
+- **从其他来源切换？** 上游和本分支包名相同。先核对来源和版本，再用插件管理器替换。不要点「退出登录」，这会删除凭证。
+- **Windows 安装报错或乱码？** 如果 `github:` 安装提示 `ERR_PNPM_GIT_RESOLVE_FAILED` 或 `git ls-remote` 失败，改用上面的 HTTPS 地址。详见[安装排错](INSTALL.md#排错)。
 
 ## 用法
+
+先在 **设置 → 模型** 确认已添加 `openai-codex`。如果缺少该供应商，添加时将 API Key 留空；已有的路由无需重复添加。详见[安装指南](INSTALL.md)。
 
 打开 **设置 → Codex 登录**。
 
@@ -68,6 +76,12 @@ github:zc1378273677-create/dsh-codex-oauth#v0.1.2-quota.6
 于是我把这句话截了个全屏。
 
 ![Harness 全屏截图：AI 正在解释为什么要裁掉人像和聊天内容，两侧工作区已打码](docs/desktop-easter-egg.webp)
+
+## 主要流程
+
+![Codex 登录主流程：登录卡片 → 插件宿主服务 → Harness 与 pi-ai 授权 → 返回脱敏登录状态](assets/architecture-flow-simple.svg)
+
+插件负责发起登录、转达授权提示，并在卡片里展示脱敏状态；OAuth、凭证存储和刷新仍由 Harness 与 pi-ai 负责。
 
 ## 验证到什么程度
 
