@@ -23,7 +23,7 @@
 
 ```text
 请为我现在使用的 profile 安装并配置这个 DeepSeek Harness 插件：
-https://github.com/zc1378273677-create/dsh-codex-oauth/archive/refs/tags/v0.1.2-quota.6.tar.gz
+https://github.com/zc1378273677-create/dsh-codex-oauth/archive/refs/tags/v0.2.0.tar.gz
 装完做验证。先读那个仓库里的 INSTALL.md。
 
 硬性要求：
@@ -98,23 +98,23 @@ pi-ai 的 ChatGPT OAuth——正是登录写进去的那份授权。
 打开侧边栏 **插件 → 添加插件**，粘贴以下 HTTPS 地址（**免 Git**，无需手动下载或解压）：
 
 ```text
-https://github.com/zc1378273677-create/dsh-codex-oauth/archive/refs/tags/v0.1.2-quota.6.tar.gz
+https://github.com/zc1378273677-create/dsh-codex-oauth/archive/refs/tags/v0.2.0.tar.gz
 ```
 
 如果 Harness 能调用 Git，也可以改用同一标签的简写（二选一）：
 
 ```text
-github:zc1378273677-create/dsh-codex-oauth#v0.1.2-quota.6
+github:zc1378273677-create/dsh-codex-oauth#v0.2.0
 ```
 
-确认来源、安装并启用。核对版本为 `0.1.2-quota.6`。不要在桌面端手改 profile 或用同名 npm 包代替。
+确认来源、安装并启用。核对版本为 `0.2.0`。不要在桌面端手改 profile 或用同名 npm 包代替。
 
 ### 由 CLI 管理的 profile → `dsh plugin add`
 
 以下命令仅用于由 CLI 管理的 `web` profile：
 
 ```sh
-dsh plugin --profile web add https://github.com/zc1378273677-create/dsh-codex-oauth/archive/refs/tags/v0.1.2-quota.6.tar.gz
+dsh plugin --profile web add https://github.com/zc1378273677-create/dsh-codex-oauth/archive/refs/tags/v0.2.0.tar.gz
 ```
 
 ## 4. 重启
@@ -175,7 +175,7 @@ dsh plugin --profile web add https://github.com/zc1378273677-create/dsh-codex-oa
 第 3 步的地址会跳转到下面的 GitHub Codeload 直链。Windows 用户已报告通过 `install_bundle` 用此直链安装成功。如果插件管理器要求地址以 `.tar.gz` 结尾，请使用第 3 步的地址。
 
 ```text
-https://codeload.github.com/zc1378273677-create/dsh-codex-oauth/tar.gz/refs/tags/v0.1.2-quota.6
+https://codeload.github.com/zc1378273677-create/dsh-codex-oauth/tar.gz/refs/tags/v0.2.0
 ```
 
 **重启后找不到宿主模块**

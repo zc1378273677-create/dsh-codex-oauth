@@ -23,7 +23,7 @@ For a quick install, copy the [short prompt in the README](README.en.md#let-your
 
 ```text
 Install and configure this DeepSeek Harness plugin for my current profile:
-https://github.com/zc1378273677-create/dsh-codex-oauth/archive/refs/tags/v0.1.2-quota.6.tar.gz
+https://github.com/zc1378273677-create/dsh-codex-oauth/archive/refs/tags/v0.2.0.tar.gz
 Read INSTALL.en.md in that repository first. Verify the installation afterwards.
 
 Ground rules:
@@ -104,23 +104,23 @@ Upstream and the fork share a package name. Check the existing source and versio
 In **Plugins → Add plugin**, paste this HTTPS URL (**no Git required**). You do not need to download or extract the archive yourself.
 
 ```text
-https://github.com/zc1378273677-create/dsh-codex-oauth/archive/refs/tags/v0.1.2-quota.6.tar.gz
+https://github.com/zc1378273677-create/dsh-codex-oauth/archive/refs/tags/v0.2.0.tar.gz
 ```
 
 If Harness can run Git, you can instead use the shorthand for the same tag. Choose one source only:
 
 ```text
-github:zc1378273677-create/dsh-codex-oauth#v0.1.2-quota.6
+github:zc1378273677-create/dsh-codex-oauth#v0.2.0
 ```
 
-Confirm the source, install and enable it, then check for version `0.1.2-quota.6`. Do not edit the Desktop profile manually or substitute an npm package with the same name.
+Confirm the source, install and enable it, then check for version `0.2.0`. Do not edit the Desktop profile manually or substitute an npm package with the same name.
 
 ### CLI-managed profiles → `dsh plugin add`
 
 For the CLI-managed `web` profile only:
 
 ```sh
-dsh plugin --profile web add https://github.com/zc1378273677-create/dsh-codex-oauth/archive/refs/tags/v0.1.2-quota.6.tar.gz
+dsh plugin --profile web add https://github.com/zc1378273677-create/dsh-codex-oauth/archive/refs/tags/v0.2.0.tar.gz
 ```
 
 ## 4. Restart
@@ -185,7 +185,7 @@ Remove `dsh-codex-oauth` in Plugin Manager. Only click **Sign out** first if you
 The URL in step 3 redirects to the GitHub Codeload URL below. A Windows user reported success with this direct URL via `install_bundle`. If Plugin Manager requires a URL ending in `.tar.gz`, use the one in step 3.
 
 ```text
-https://codeload.github.com/zc1378273677-create/dsh-codex-oauth/tar.gz/refs/tags/v0.1.2-quota.6
+https://codeload.github.com/zc1378273677-create/dsh-codex-oauth/tar.gz/refs/tags/v0.2.0
 ```
 
 **Missing host module at startup**

@@ -1,22 +1,19 @@
-> **Thank you to the original author, [Liuqh233 (@callqh)](https://github.com/callqh),** for open-sourcing [dsh-codex-oauth](https://github.com/callqh/dsh-codex-oauth) and bringing Codex sign-in to DeepSeek Harness. This fork builds on that work with quota monitoring and a connection test.
-
-# dsh-codex-oauth · Codex sign-in and quota monitoring for DeepSeek Harness
-
-Sign in to OpenAI Codex with your ChatGPT Plus or Pro subscription, without an API key. This unofficial fork keeps the original OAuth flow and adds:
-
-- **5-hour and 7-day quota:** The ring beside the model picker prioritizes the 5-hour window. Click it to see remaining percentages and reset countdowns for each window.
-- **Color by usage:** Optionally color the ring, percentages and bars by remaining quota. Off by default.
-- **Connection test:** Check the quota endpoint in **Settings → Codex sign-in** without sending a model request.
-- **Shared updates:** Settings and the composer refresh together and clear their quota data on sign-out.
-
-Based on [upstream v0.1.1](https://github.com/callqh/dsh-codex-oauth/commit/3a6d3fe440f90b9de2b47fb283898d5310887d18), this fork is maintained independently by [zc1378273677-create](https://github.com/zc1378273677-create) under the original [MIT license](LICENSE). It is not endorsed by upstream, OpenAI or DeepSeek. The signed-out screenshot and earlier integration results come from upstream. See [Security](SECURITY.md) for details on quota requests.
+# dsh-codex-oauth · Codex sign-in and quota for DeepSeek Harness
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![DeepSeek Harness](https://img.shields.io/badge/DSH%20tested-0.4.0--rc.1-4B6EF5)](https://github.com/deepseek-ai/deepseek-harness)
 
-English | [中文](README.md)
+English | [中文](README.md) · [Release history](CHANGELOG.md) · [Installation guide](INSTALL.en.md) · [Security](SECURITY.md)
 
-Harness and pi-ai handle OAuth, credential storage and token refresh. The plugin starts sign-in and displays quota without storing a second copy of your token.
+> **Thank you, [Liuqh233 (@callqh)](https://github.com/callqh), for the [original plugin](https://github.com/callqh/dsh-codex-oauth).** The sign-in card, browser and device-code flows, signed-out screenshot and early integration tests come from upstream [v0.1.1](https://github.com/callqh/dsh-codex-oauth/commit/3a6d3fe). This unofficial MIT fork is maintained independently by [zc1378273677-create](https://github.com/zc1378273677-create). It is not endorsed by upstream, OpenAI or DeepSeek.
+
+Use a ChatGPT Plus or Pro subscription without an API key. This fork adds a quota ring beside the model picker, reset countdowns, optional colors and a connection test. Harness and pi-ai still store and refresh the credentials.
+
+## What changed in 0.2.0?
+
+Returning to settings no longer reopens an old authorization page. Starting browser sign-in here opens the page at most once. If your browser blocks it, click or copy the link.
+
+[All changes since quota.1](CHANGELOG.md) · [Compare with quota.6](https://github.com/zc1378273677-create/dsh-codex-oauth/compare/v0.1.2-quota.6...v0.2.0)
 
 ## Quick install (no Git required)
 
@@ -27,7 +24,7 @@ Click the copy button in the top-right corner of the code block, then **paste th
 ```text
 Use the built-in Harness Plugin Manager to install and enable this Codex sign-in plugin
 in my current profile:
-https://github.com/zc1378273677-create/dsh-codex-oauth/archive/refs/tags/v0.1.2-quota.6.tar.gz
+https://github.com/zc1378273677-create/dsh-codex-oauth/archive/refs/tags/v0.2.0.tar.gz
 Ask before replacing an existing copy. Do not change model settings, sign me out or
 restart Harness. Verify and report the installed version and status.
 ```
@@ -39,7 +36,7 @@ After installation, open **Settings → Codex sign-in** and sign in with ChatGPT
 Paste this URL into **Plugins → Add plugin**, confirm the source, then install and enable it. No manual download or extraction needed.
 
 ```text
-https://github.com/zc1378273677-create/dsh-codex-oauth/archive/refs/tags/v0.1.2-quota.6.tar.gz
+https://github.com/zc1378273677-create/dsh-codex-oauth/archive/refs/tags/v0.2.0.tar.gz
 ```
 
 - **Already using a `link:` to this checkout?** Update the checkout, then fully quit and reopen Harness. No reinstall is needed.
@@ -54,8 +51,7 @@ Open **Settings → Codex sign-in**.
 
 ![Codex sign-in, not signed in](assets/screenshot-settings.png)
 
-Press the button and pick a login method: **Browser login** (default — the page
-opens in a new tab, the callback lands on `127.0.0.1:1455`) or **Device code**
+Press the button and pick a login method: **Browser login** (default — the plugin tries to open the page, the callback lands on `127.0.0.1:1455`) or **Device code**
 for when the browser is on another machine.
 
 After sign-in, the page shows your masked account, plan, sign-in expiry and remaining quota for each window. **Test connection** requests fresh quota and shows the result and update time. It checks the quota endpoint only, not model inference. **Sign out** deletes the credential.

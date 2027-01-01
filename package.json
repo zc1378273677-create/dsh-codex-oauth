@@ -1,6 +1,6 @@
 {
   "name": "dsh-codex-oauth",
-  "version": "0.1.2-quota.6",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "main": "lib/index.js",
@@ -57,6 +57,7 @@
     "screenshots.json",
     "README.md",
     "README.en.md",
+    "CHANGELOG.md",
     "INSTALL.md",
     "INSTALL.en.md",
     "SECURITY.md",

@@ -1,20 +1,19 @@
-> **感谢原作者 [Liuqh233（@callqh）](https://github.com/callqh)** 开源 [dsh-codex-oauth](https://github.com/callqh/dsh-codex-oauth)，为 DeepSeek Harness 提供了 Codex 登录入口。本 Fork 的额度显示和连接测试都建立在这份工作之上。
-
-# dsh-codex-oauth · DeepSeek Harness 的 Codex 登录与额度监控插件
-
-用 ChatGPT Plus / Pro 订阅登录 OpenAI Codex，无需填写 API Key。这个非官方 Fork 保留了上游的 OAuth 登录流程，并增加了以下功能：
-
-- **5 小时和 7 天剩余额度**：模型选择器旁优先显示 5 小时剩余百分比，点开可查看各窗口的重置倒计时。
-- **颜色随用量变化**：可让圆环、百分比和进度条按剩余额度同步变色，默认关闭。
-- **测试连接**：在「设置 → Codex 登录」检查额度接口并刷新数据，不发送模型请求。
-- **同步刷新**：登录页与对话框共用额度数据，退出登录时清除旧额度。
-
-本分支基于 [上游 v0.1.1](https://github.com/callqh/dsh-codex-oauth/commit/3a6d3fe440f90b9de2b47fb283898d5310887d18)，由 [zc1378273677-create](https://github.com/zc1378273677-create) 独立维护，沿用 [MIT 许可](LICENSE)，不代表上游、OpenAI 或 DeepSeek。未登录截图及早期集成验证记录来自上游。额度查询的隐私边界见 [安全说明](SECURITY.md)。
+# dsh-codex-oauth · DeepSeek Harness 的 Codex 登录与额度监控
 
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 [![DeepSeek Harness](https://img.shields.io/badge/DSH%20tested-0.4.0--rc.1-4B6EF5)](https://github.com/deepseek-ai/deepseek-harness)
 
-[English](README.en.md) | 中文
+中文 | [English](README.en.md) · [更新记录](CHANGELOG.md) · [安装指南](INSTALL.md) · [安全说明](SECURITY.md)
+
+> **感谢原作者 [Liuqh233（@callqh）](https://github.com/callqh) 开源 [dsh-codex-oauth](https://github.com/callqh/dsh-codex-oauth)。** 登录卡片、浏览器与设备码授权入口、未登录截图和早期集成验证均来自[上游 v0.1.1](https://github.com/callqh/dsh-codex-oauth/commit/3a6d3fe)。本分支由 [zc1378273677-create](https://github.com/zc1378273677-create) 独立维护，沿用原作的 MIT 许可，不代表上游、OpenAI 或 DeepSeek。
+
+用 ChatGPT Plus / Pro 订阅登录 Codex，无需填写 API Key。本分支在原有登录功能上增加了额度圆环、重置倒计时、可选配色和连接测试。凭证仍由 Harness 与 pi-ai 保存和刷新。
+
+## 0.2.0 更新了什么？
+
+返回「设置 → Codex 登录」时，旧授权提示不会再弹出浏览器。只有主动发起浏览器登录，插件才会尝试打开一次授权页。若浏览器拦截弹窗，仍可点击或复制链接。
+
+[从 quota.1 开始的每次更新与回退](CHANGELOG.md) · [对比 quota.6 与 0.2.0](https://github.com/zc1378273677-create/dsh-codex-oauth/compare/v0.1.2-quota.6...v0.2.0)
 
 ## 快速安装（免 Git）
 
@@ -24,7 +23,7 @@
 
 ```text
 请用 Harness 内置插件管理器在当前配置中安装并启用这个 Codex 登录插件：
-https://github.com/zc1378273677-create/dsh-codex-oauth/archive/refs/tags/v0.1.2-quota.6.tar.gz
+https://github.com/zc1378273677-create/dsh-codex-oauth/archive/refs/tags/v0.2.0.tar.gz
 替换同名插件前请先问我，不要修改模型设置、退出登录或重启应用。完成后请核对并报告版本和运行状态。
 ```
 
@@ -35,7 +34,7 @@ https://github.com/zc1378273677-create/dsh-codex-oauth/archive/refs/tags/v0.1.2-
 如果选择手动安装，在 **插件 → 添加插件** 中粘贴以下地址，确认来源后安装并启用。无需手动下载或解压。
 
 ```text
-https://github.com/zc1378273677-create/dsh-codex-oauth/archive/refs/tags/v0.1.2-quota.6.tar.gz
+https://github.com/zc1378273677-create/dsh-codex-oauth/archive/refs/tags/v0.2.0.tar.gz
 ```
 
 - **已用 `link:` 链接到本仓库？** 更新本地目录后完全退出并重开 Harness，无需重装。
@@ -50,7 +49,7 @@ https://github.com/zc1378273677-create/dsh-codex-oauth/archive/refs/tags/v0.1.2-
 
 ![Codex 登录，未登录状态](assets/screenshot-settings.png)
 
-点按钮，选登录方式：**浏览器登录**（默认，授权页会在新标签页打开，回调落到
+点按钮，选登录方式：**浏览器登录**（默认，插件会尝试打开授权页，回调落到
 `127.0.0.1:1455`）或者 **设备码**（浏览器不在这台机器上时用）。
 
 登录后可在本页查看脱敏账号、套餐、登录有效期和各时间窗口的剩余额度。点击 **测试连接** 会用当前账号重新查询额度，并显示结果与更新时间。测试不发送模型请求，成功只表示额度接口可用。点击 **退出登录** 会删除凭证。
@@ -69,13 +68,16 @@ https://github.com/zc1378273677-create/dsh-codex-oauth/archive/refs/tags/v0.1.2-
 
 `—` 表示暂时读不到额度，并非已经用完。点击查看原因。若授权过期，插件不会自行续期；正常使用 Codex 让 pi-ai 刷新凭证后再查，或重新登录。
 
-### 彩蛋：关于上面那张小图
+<details>
+<summary>彩蛋：关于上面那张小图</summary>
 
 > AI：「已将新版介绍截图裁剪至额度控件区域，避免展示人像及聊天内容。」
 
 于是我把这句话截了个全屏。
 
 ![Harness 全屏截图：AI 正在解释为什么要裁掉人像和聊天内容，两侧工作区已打码](docs/desktop-easter-egg.webp)
+
+</details>
 
 ## 主要流程
 
