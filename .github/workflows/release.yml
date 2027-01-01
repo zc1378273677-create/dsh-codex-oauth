@@ -1,7 +1,9 @@
 name: Publish 0.2.0
 on:
+  workflow_dispatch:
   push:
-    tags: ['v0.2.0']
+    branches: [main]
+    paths: ['.github/workflows/release.yml']
 permissions:
   contents: write
 jobs:
@@ -12,7 +14,8 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh api "repos/$GITHUB_REPOSITORY/contents/CHANGELOG.md?ref=$GITHUB_SHA" \
+          if gh release view v0.2.0 --repo "$GITHUB_REPOSITORY"; then exit 0; fi
+          gh api "repos/$GITHUB_REPOSITORY/contents/CHANGELOG.md?ref=v0.2.0" \
             -H 'Accept: application/vnd.github.raw+json' > changelog.md
           awk '/^## / { if (++section == 2) exit } { print }' changelog.md > notes.md
           grep -Fq '## [0.2.0]' notes.md
