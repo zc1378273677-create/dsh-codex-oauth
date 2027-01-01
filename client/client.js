@@ -619,10 +619,11 @@ window.__ModuleLoader__.load({
 					if (mounted.current) setBusy(false);
 				}
 			}, [getApi]);
+			const pendingOpen = (0, react.useRef)(false);
 			const start = () => {
-				opened.current = "";
 				run(async (api) => {
 					const attempt = unwrap(await api.signIn());
+					pendingOpen.current = attempt.phase === "running";
 					setAnswer("");
 					await reload();
 					if (attempt.phase === "failed") setFlash({
@@ -639,6 +640,7 @@ window.__ModuleLoader__.load({
 				});
 			};
 			const cancel = () => {
+				pendingOpen.current = false;
 				run(async (api) => {
 					unwrap(await api.cancel());
 					setFlash({
@@ -670,17 +672,20 @@ window.__ModuleLoader__.load({
 					});
 				});
 			}, []);
-			const noticeUrl = status?.attempt.notice?.url ?? null;
-			const noticeCode = status?.attempt.notice?.code ?? null;
-			const opened = (0, react.useRef)("");
 			(0, react.useEffect)(() => {
-				if (noticeUrl === null || noticeCode !== null) return;
-				if (opened.current === noticeUrl) return;
-				opened.current = noticeUrl;
+				if (!pendingOpen.current) return;
+				if (status?.attempt.phase !== "running" || status.signedIn) {
+					pendingOpen.current = false;
+					return;
+				}
+				const notice = status.attempt.notice;
+				if (notice?.url == null) return;
+				pendingOpen.current = false;
+				if (notice.code != null) return;
 				try {
-					window.open(noticeUrl, "_blank", "noopener,noreferrer");
+					window.open(notice.url, "_blank", "noopener,noreferrer");
 				} catch {}
-			}, [noticeUrl, noticeCode]);
+			}, [status]);
 			const running = phase === "running";
 			const ready = status?.ready !== false;
 			const canSignIn = ready && status?.flowAvailable === true;
@@ -1168,7 +1173,7 @@ window.__ModuleLoader__.load({
 			copyCode: "复制代码",
 			copyLink: "复制链接",
 			copied: "已复制",
-			browserOpening: "授权页面会在新标签页打开。如果没有自动打开，点下面的链接，或复制后手动打开。",
+			browserOpening: "请在浏览器中完成授权。如果页面未打开，点击下方链接，或复制链接后手动打开。",
 			submit: "提交",
 			cancel: "取消登录",
 			signOut: "退出登录",
@@ -1231,7 +1236,7 @@ window.__ModuleLoader__.load({
 			copyCode: "Copy code",
 			copyLink: "Copy link",
 			copied: "Copied",
-			browserOpening: "The authorization page opens in a new tab. If it did not, use the link below or copy it.",
+			browserOpening: "Finish authorization in your browser. If the page did not open, use the link below or copy it.",
 			submit: "Submit",
 			cancel: "Cancel sign-in",
 			signOut: "Sign out",

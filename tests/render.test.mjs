@@ -587,9 +587,7 @@ test('the card renders a device code with a copy button while signing in', async
   assert.match(text, /cancel/)
 })
 
-test('the browser-login notice opens the page, offers the link, and tells the truth', async () => {
-  // pi-ai never opens a browser but its message says one should open. The card
-  // opens it and must not repeat that line.
+test('only a local sign-in click opens the browser, not mounting or resuming a notice', async () => {
   const opened = []
   const originalOpen = dom.window.open
   dom.window.open = (url) => {
@@ -597,7 +595,7 @@ test('the browser-login notice opens the page, offers the link, and tells the tr
     return null
   }
   const api = apiReturning(status())
-  api.status = async () => ({
+  const runningStatus = async () => ({
     ok: true,
     value: status({
       attempt: {
@@ -608,7 +606,16 @@ test('the browser-login notice opens the page, offers the link, and tells the tr
       },
     }),
   })
+  api.signIn = async () => {
+    api.status = runningStatus
+    return { ok: true, value: (await runningStatus()).value.attempt }
+  }
   try {
+    const card = await render(await mountCard(api))
+    await card.click(card.buttons().find(button => button.textContent === 'signIn'))
+    assert.deepEqual(opened, ['https://auth.example.test/authorize?x=1'])
+    await card.update(null)
+    opened.length = 0
     const view = await render(await mountCard(api))
     const text = view.text()
     assert.match(text, /browserOpening/)
@@ -617,7 +624,13 @@ test('the browser-login notice opens the page, offers the link, and tells the tr
     assert.match(text, /copyLink/)
     const link = view.container.querySelector('a')
     assert.equal(link?.getAttribute('href'), 'https://auth.example.test/authorize?x=1')
-    assert.deepEqual(opened, ['https://auth.example.test/authorize?x=1'])
+    assert.deepEqual(opened, [])
+    await view.update(null)
+    const completed = (await runningStatus()).value
+    completed.signedIn = true
+    completed.attempt.phase = 'authorized'
+    await render(await mountCard(apiReturning(completed)))
+    assert.deepEqual(opened, [])
   } finally {
     dom.window.open = originalOpen
   }

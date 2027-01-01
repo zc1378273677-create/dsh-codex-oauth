@@ -194,12 +194,14 @@ export function CodexSignIn({ getApi, t, store }: CodexSignInProps): ReactElemen
     }
   }, [getApi])
 
+  // Host notices survive navigation and even completed attempts. Only a
+  // sign-in started in this card may open a browser, once, even if the URL
+  // arrives on a later poll.
+  const pendingOpen = useRef(false)
   const start = (): void => {
-    // A fresh attempt gets a fresh page: the URL differs per attempt anyway,
-    // but clearing this keeps the auto-open honest if a host ever reuses one.
-    opened.current = ''
     void run(async (api) => {
       const attempt = unwrap(await api.signIn())
+      pendingOpen.current = attempt.phase === 'running'
       setAnswer('')
       await reload()
       if (attempt.phase === 'failed') setFlash({ tone: 'error', text: attempt.error ?? t('failed') })
@@ -215,6 +217,7 @@ export function CodexSignIn({ getApi, t, store }: CodexSignInProps): ReactElemen
   }
 
   const cancel = (): void => {
+    pendingOpen.current = false
     void run(async (api) => {
       unwrap(await api.cancel())
       setFlash({ tone: 'notice', text: t('cancelled') })
@@ -243,26 +246,23 @@ export function CodexSignIn({ getApi, t, store }: CodexSignInProps): ReactElemen
     })
   }, [])
 
-  const noticeUrl = status?.attempt.notice?.url ?? null
-  const noticeCode = status?.attempt.notice?.code ?? null
-
-  // The flow tells the human a browser window should open, because the Codex
-  // CLI it was written for opens one. Nothing in the harness does, so the card
-  // opens it instead — once per distinct URL, and on a best-effort basis: a
-  // popup the browser suppresses leaves the link and the copy button below
-  // doing the job.
-  const opened = useRef('')
   useEffect(() => {
-    if (noticeUrl === null || noticeCode !== null) return
-    if (opened.current === noticeUrl) return
-    opened.current = noticeUrl
+    if (!pendingOpen.current) return
+    if (status?.attempt.phase !== 'running' || status.signedIn) {
+      pendingOpen.current = false
+      return
+    }
+    const notice = status.attempt.notice
+    if (notice?.url == null) return
+    pendingOpen.current = false
+    if (notice.code != null) return
     try {
-      window.open(noticeUrl, '_blank', 'noopener,noreferrer')
+      window.open(notice.url, '_blank', 'noopener,noreferrer')
     } catch {
       // A blocked or unavailable popup is not a failure worth reporting; the
       // link is on screen either way.
     }
-  }, [noticeUrl, noticeCode])
+  }, [status])
 
   const running = phase === 'running'
   const ready = status?.ready !== false
@@ -426,11 +426,6 @@ function AttemptBody(props: {
         : notice?.url != null
           ? (
               <div className={styles.device}>
-                {/* The flow's own message here is written for the Codex CLI,
-                    which opens the browser itself ("A browser window should
-                    open"). The harness does not, so repeating that line at a
-                    user who is waiting for a window would be a lie — the card
-                    opens the tab and says what to do if it did not. */}
                 <div className={styles.hint}>{t('browserOpening')}</div>
                 <div className={styles.actions}>
                   <a className={styles.link} href={notice.url} target="_blank" rel="noreferrer">{t('openPage')}</a>
